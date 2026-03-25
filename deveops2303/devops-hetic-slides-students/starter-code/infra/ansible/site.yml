@@ -1,0 +1,19 @@
+- name: Configuration commune
+  hosts: all
+  become: true
+  roles:
+    - base
+
+- name: Serveurs web
+  hosts: webservers
+  become: true
+  vars:
+    nginx_port: 80
+  roles:
+    - nginx
+
+- name: Serveurs d'application
+  hosts: appservers
+  become: true
+  roles:
+    - app
